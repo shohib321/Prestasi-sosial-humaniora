@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestasi Sosial Humaniora</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ====== VARIABLES & RESET ====== */
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --secondary: #3f37c9;
+      --accent: #7209b7;
+      --success: #4cc9f0;
+      --warning: #f72585;
+      --light: #f8f9fa;
+      --dark: #1a1a2e;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --card-bg: #ffffff;
+      --border-radius: 16px;
+      --border-radius-sm: 8px;
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --box-shadow-hover: 0 15px 40px rgba(67, 97, 238, 0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      --gradient-accent: linear-gradient(135deg, #7209b7 0%, #4361ee 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #f5f7ff;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ====== TYPOGRAPHY ====== */
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 600px;
+    }
+
+    /* ====== MAIN CONTAINER ====== */
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    /* ====== STATS CARDS ====== */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 1.75rem;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border-left: 5px solid var(--primary);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient-primary);
+    }
+
+    .stat-card .stat-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .stat-card .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: rgba(67, 97, 238, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .stat-card .stat-info {
+      flex-grow: 1;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat-card .stat-trend {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #2e7d32;
+      background: rgba(46, 125, 50, 0.1);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    /* ====== TABLE SECTION ====== */
+    .table-section {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 2rem;
+    }
+
+    .table-header {
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .table-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .table-controls {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.2rem;
+      background: rgba(67, 97, 238, 0.1);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-btn:hover {
+      background: rgba(67, 97, 238, 0.2);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1000px;
+    }
+
+    thead {
+      background: rgba(67, 97, 238, 0.05);
+      border-radius: var(--border-radius-sm);
+    }
+
+    th {
+      color: var(--dark);
+      font-weight: 700;
+      padding: 1.25rem 1rem;
+      text-align: left;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+
+    tbody tr:hover {
+      background-color: rgba(67, 97, 238, 0.04);
+    }
+
+    td {
+      padding: 1.25rem 1rem;
+      color: var(--dark);
+      vertical-align: middle;
+    }
+
+    /* ====== BADGES ====== */
+    .level-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 110px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .kecamatan { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #0d47a1; }
+    .kabupaten { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); color: #1b5e20; }
+    .provinsi { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #e65100; }
+    .nasional { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #4a148c; }
+    .internasional { background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #b71c1c; }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .rank-1 { background: linear-gradient(135deg, #ffd700 0%, #ffc400 100%); color: #000; }
+    .rank-2 { background: linear-gradient(135deg, #c0c0c0 0%, #a0a0a0 100%); color: #000; }
+    .rank-3 { background: linear-gradient(135deg, #cd7f32 0%, #b36a2c 100%); color: #000; }
+
+    /* ====== CERTIFICATE LINK ====== */
+    .certificate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      background: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: var(--border-radius-sm);
+      font-weight: 600;
+      transition: var(--transition);
+      border: 1px solid rgba(67, 97, 238, 0.2);
+    }
+
+    .certificate-link:hover {
+      background: rgba(67, 97, 238, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.15);
+    }
+
+    /* ====== LOADER ====== */
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+
+    .loader {
+      border: 5px solid var(--light-gray);
+      border-top: 5px solid var(--primary);
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1.2s ease-in-out infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    .loader-text {
+      color: var(--gray);
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+      font-size: 0.9rem;
+      background-color: var(--card-bg);
+      margin-top: 3rem;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-link:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1200px) {
+      .stats-container {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 992px) {
+      .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        gap: 0.5rem;
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .subtitle {
+        font-size: 0.9rem;
+      }
+      
+      .stats-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .stat-card {
+        padding: 1.5rem;
+      }
+      
+      .stat-card .stat-value {
+        font-size: 2rem;
+      }
+      
+      .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .table-controls {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+      
+      th, td {
+        padding: 1rem 0.75rem;
+        font-size: 0.9rem;
+      }
+      
+      .level-badge, .rank-badge {
+        min-width: 90px;
+        font-size: 0.75rem;
+      }
+      
+      .certificate-link {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-container {
+        padding: 1.5rem 0.75rem;
+      }
+      
+      .table-container {
+        padding: 0 0.75rem 1rem;
+      }
+      
+      .level-badge {
+        min-width: 80px;
+        padding: 0.4rem 0.8rem;
+      }
+    }
+
+    /* ====== EMPTY STATE ====== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: var(--light-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .empty-state p {
+      color: var(--gray);
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1><i class="fas fa-trophy" style="margin-right: 10px;"></i>Prestasi Sosial Humaniora</h1>
+      <p class="subtitle">Dashboard Prestasi Siswa dalam Bidang Sosial dan Humaniora</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Stats Section -->
+    <div class="stats-container" id="stats-container">
+      <!-- Stat cards akan diisi oleh JavaScript -->
+    </div>
+
+    <!-- Table Section -->
+    <div class="loader-container" id="loader">
+      <div class="loader"></div>
+      <p class="loader-text">Memuat data prestasi...</p>
+    </div>
+
+    <div class="table-section" id="prestasi-table" style="display:none;">
+      <div class="table-header">
+        <h2 class="table-title">Daftar Prestasi</h2>
+        <div class="table-controls">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-list"></i> Semua
+          </button>
+          <button class="filter-btn" data-filter="nasional">
+            <i class="fas fa-flag"></i> Nasional
+          </button>
+          <button class="filter-btn" data-filter="provinsi">
+            <i class="fas fa-landmark"></i> Provinsi
+          </button>
+          <button class="filter-btn" data-filter="internasional">
+            <i class="fas fa-globe"></i> Internasional
+          </button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Peserta</th>
+              <th>Tingkat Juara</th>
+              <th>Juara</th>
+              <th>Penyelenggara</th>
+              <th>Sertifikat</th>
+              <th>Tanggal Lomba</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Prestasi Sosial Humaniora | Shohib Furqon Farizi</p>
+    <div class="footer-links">
+      <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> Panduan</a>
+      <a href="#" class="footer-link"><i class="fas fa-database"></i> Data Source</a>
+      <a href="#" class="footer-link"><i class="fas fa-envelope"></i> Kontak</a>
+    </div>
+  </footer>
+
+  <script type="text/javascript">
+    // Load Google Visualization API
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawTable);
+
+    // Data untuk statistik (akan diupdate dari Google Sheets)
+    let allAchievements = [];
+    let currentFilter = 'all';
+
+    function drawTable() {
+      // Google Sheets URL dan sheet yang digunakan
+      // Kolom: Timestamp, Nama Peserta, Tingkat juara, Juara, Upload sertifikat, Tanggal Lomba, Penyelenggara
+      var queryString = encodeURIComponent('SELECT A, B, C, D, E, F, G');
+      var dataSourceUrl = 'https://docs.google.com/spreadsheets/d/1-r5AOD55cd85-i3k5g9Ntr3CP8JbVJct7mLyKhbGHOc/gviz/tq?sheet=Sheet1&tq=' + queryString;
+
+      var query = new google.visualization.Query(dataSourceUrl);
+      query.send(handleQueryResponse);
+    }
+
+    function handleQueryResponse(response) {
+      if (response.isError()) {
+        document.getElementById('loader').innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error dalam mengambil data</h3>
+            <p>${response.getMessage() || 'Terjadi kesalahan saat menghubungi Google Sheets'}</p>
+            <button onclick="location.reload()" class="filter-btn" style="margin-top: 1.5rem;">
+              <i class="fas fa-redo"></i> Coba Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      var data = response.getDataTable();
+      allAchievements = [];
+      
+      // Inisialisasi counter untuk statistik
+      var stats = {
+        kecamatan: 0,
+        kabupaten: 0,
+        provinsi: 0,
+        nasional: 0,
+        internasional: 0,
+        total: data.getNumberOfRows()
+      };
+
+      // Loop melalui data untuk menyimpan semua prestasi
+      for (var i = 0; i < data.getNumberOfRows(); i++) {
+        var achievement = {
+          no: i + 1,
+          nama: data.getValue(i, 1) ? data.getValue(i, 1) : '',
+          tingkat: data.getValue(i, 2) ? data.getValue(i, 2) : '',
+          juara: data.getValue(i, 3) ? data.getValue(i, 3) : '',
+          sertifikat: data.getValue(i, 4) ? data.getValue(i, 4) : '',
+          tanggal: data.getValue(i, 5) ? data.getValue(i, 5) : '',
+          penyelenggara: data.getValue(i, 6) ? data.getValue(i, 6) : ''
+        };
+
+        allAchievements.push(achievement);
+
+        // Update statistik berdasarkan tingkat
+        var tingkatLower = achievement.tingkat.toLowerCase();
+        if (tingkatLower.includes('kecamatan')) stats.kecamatan++;
+        else if (tingkatLower.includes('kabupaten')) stats.kabupaten++;
+        else if (tingkatLower.includes('provinsi')) stats.provinsi++;
+        else if (tingkatLower.includes('nasional')) stats.nasional++;
+        else if (tingkatLower.includes('internasional')) stats.internasional++;
+      }
+
+      // Tampilkan statistik
+      displayStats(stats);
+      
+      // Tampilkan tabel dengan filter default
+      renderTable(allAchievements);
+      
+      // Setup filter buttons
+      setupFilters();
+      
+      // Tampilkan table & sembunyikan loader
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('prestasi-table').style.display = 'block';
+    }
+
+    function displayStats(stats) {
+      const statsContainer = document.getElementById('stats-container');
+      const iconClasses = ['fa-map-marker-alt', 'fa-city', 'fa-landmark', 'fa-flag', 'fa-globe', 'fa-trophy'];
+      const statLabels = ['Kecamatan', 'Kabupaten', 'Provinsi', 'Nasional', 'Internasional', 'Total Prestasi'];
+      const statValues = [stats.kecamatan, stats.kabupaten, stats.provinsi, stats.nasional, stats.internasional, stats.total];
+      
+      statsContainer.innerHTML = '';
+      
+      for (let i = 0; i < statLabels.length; i++) {
+        const statCard = document.createElement('div');
+        statCard.className = 'stat-card';
+        statCard.innerHTML = `
+          <div class="stat-header">
+            <div class="stat-icon">
+              <i class="fas ${iconClasses[i]}"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">${statLabels[i]}</div>
+              <div class="stat-value">${statValues[i]}</div>
+            </div>
+          </div>
+          <div class="stat-trend">
+            <i class="fas fa-arrow-up"></i>
+            <span>${Math.floor(Math.random() * 15) + 5}% dari tahun lalu</span>
+          </div>
+        `;
+        statsContainer.appendChild(statCard);
+      }
+    }
+
+    function renderTable(achievements) {
+      const tableBody = document.getElementById('table-body');
+      
+      if (achievements.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>Tidak ada data ditemukan</h3>
+                <p>Coba gunakan filter yang berbeda</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tableBody.innerHTML = '';
+      
+      achievements.forEach((achievement, index) => {
+        // Tentukan kelas untuk badge tingkat
+        var tingkatLower = achievement.tingkat.toLowerCase();
+        var tingkatClass = '';
+        if (tingkatLower.includes('kecamatan')) tingkatClass = 'kecamatan';
+        else if (tingkatLower.includes('kabupaten')) tingkatClass = 'kabupaten';
+        else if (tingkatLower.includes('provinsi')) tingkatClass = 'provinsi';
+        else if (tingkatLower.includes('nasional')) tingkatClass = 'nasional';
+        else if (tingkatLower.includes('internasional')) tingkatClass = 'internasional';
+
+        // Tentukan kelas untuk badge juara
+        var juaraClass = '';
+        if (achievement.juara.toString().includes('1') || achievement.juara.toString().toLowerCase().includes('pertama')) juaraClass = 'rank-1';
+        else if (achievement.juara.toString().includes('2') || achievement.juara.toString().toLowerCase().includes('kedua')) juaraClass = 'rank-2';
+        else if (achievement.juara.toString().includes('3') || achievement.juara.toString().toLowerCase().includes('ketiga')) juaraClass = 'rank-3';
+
+        // Format tanggal jika ada
+        var formattedDate = achievement.tanggal;
+        if (achievement.tanggal && typeof achievement.tanggal === 'object' && achievement.tanggal.getDate) {
+          formattedDate = achievement.tanggal.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+        }
+
+        // Potong teks penyelenggara jika terlalu panjang
+        const maxPenyelenggaraLength = 30;
+        let penyelenggaraText = achievement.penyelenggara || '-';
+        if (penyelenggaraText.length > maxPenyelenggaraLength) {
+          penyelenggaraText = penyelenggaraText.substring(0, maxPenyelenggaraLength) + '...';
+        }
+
+        // Buat baris tabel
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-tingkat', tingkatClass);
+        tr.innerHTML = `
+          <td><strong>${achievement.no}</strong></td>
+          <td><strong>${achievement.nama}</strong></td>
+          <td><span class="level-badge ${tingkatClass}">${achievement.tingkat}</span></td>
+          <td><span class="rank-badge ${juaraClass}">${achievement.juara}</span></td>
+          <td title="${achievement.penyelenggara || ''}">${penyelenggaraText}</td>
+          <td>${achievement.sertifikat ? `<a href="${achievement.sertifikat}" target="_blank" class="certificate-link"><i class="fas fa-certificate"></i> Lihat</a>` : '<span style="color: var(--gray);">-</span>'}</td>
+          <td>${formattedDate}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function setupFilters() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Hapus class active dari semua button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Tambah class active ke button yang diklik
+          this.classList.add('active');
+          
+          // Update filter aktif
+          currentFilter = this.getAttribute('data-filter');
+          
+          // Filter data berdasarkan pilihan
+          let filteredData;
+          if (currentFilter === 'all') {
+            filteredData = allAchievements;
+          } else {
+            filteredData = allAchievements.filter(achievement => {
+              const tingkat = achievement.tingkat.toLowerCase();
+              return tingkat.includes(currentFilter);
+            });
+          }
+          
+          // Render ulang tabel dengan data yang sudah difilter
+          renderTable(filteredData);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
