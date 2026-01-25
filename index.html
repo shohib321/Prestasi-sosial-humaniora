@@ -165,19 +165,6 @@
       line-height: 1;
     }
 
-    .stat-card .stat-trend {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: #2e7d32;
-      background: rgba(46, 125, 50, 0.1);
-      padding: 0.4rem 0.8rem;
-      border-radius: 20px;
-      align-self: flex-start;
-      margin-top: 0.5rem;
-    }
-
     /* ====== TABLE SECTION ====== */
     .table-section {
       background: var(--card-bg);
@@ -205,6 +192,40 @@
     .table-controls {
       display: flex;
       gap: 0.75rem;
+      align-items: center;
+    }
+
+    .table-controls-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--light-gray);
+      border-radius: var(--border-radius-sm);
+      padding: 0.6rem 1rem;
+      min-width: 250px;
+    }
+
+    .search-box i {
+      color: var(--gray);
+      margin-right: 0.5rem;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .search-box input::placeholder {
+      color: var(--gray);
     }
 
     .filter-btn {
@@ -228,6 +249,25 @@
     .filter-btn.active {
       background: var(--primary);
       color: white;
+    }
+
+    .export-btn {
+      padding: 0.6rem 1.2rem;
+      background: var(--success);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .export-btn:hover {
+      background: #3ab0d9;
+      transform: translateY(-2px);
     }
 
     .table-container {
@@ -290,23 +330,22 @@
     .nasional { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #4a148c; }
     .internasional { background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #b71c1c; }
 
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 0.9rem;
-      font-weight: 800;
-      background-color: var(--primary);
-      color: white;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    /* ====== JUARA BADGE (TANPA LINGKARAN) ====== */
+    .juara-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 60px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
-    .rank-1 { background: linear-gradient(135deg, #ffd700 0%, #ffc400 100%); color: #000; }
-    .rank-2 { background: linear-gradient(135deg, #c0c0c0 0%, #a0a0a0 100%); color: #000; }
-    .rank-3 { background: linear-gradient(135deg, #cd7f32 0%, #b36a2c 100%); color: #000; }
+    .juara-1 { background: linear-gradient(135deg, #fff9c4 0%, #ffeb3b 100%); color: #000; border: 1px solid #ffd600; }
+    .juara-2 { background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%); color: #000; border: 1px solid #9e9e9e; }
+    .juara-3 { background: linear-gradient(135deg, #ffecb3 0%, #ff9800 100%); color: #000; border: 1px solid #f57c00; }
+    .juara-lain { background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%); color: #0d47a1; border: 1px solid #2196f3; }
 
     /* ====== CERTIFICATE LINK ====== */
     .certificate-link {
@@ -407,6 +446,16 @@
       h1 {
         font-size: 1.75rem;
       }
+      
+      .table-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+      }
+      
+      .search-box {
+        min-width: 100%;
+      }
     }
 
     @media (max-width: 768px) {
@@ -440,7 +489,7 @@
         align-items: flex-start;
       }
       
-      .table-controls {
+      .table-controls-group {
         width: 100%;
         overflow-x: auto;
         padding-bottom: 0.5rem;
@@ -451,9 +500,10 @@
         font-size: 0.9rem;
       }
       
-      .level-badge, .rank-badge {
+      .level-badge, .juara-badge {
         min-width: 90px;
         font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
       }
       
       .certificate-link {
@@ -471,7 +521,7 @@
         padding: 0 0.75rem 1rem;
       }
       
-      .level-badge {
+      .level-badge, .juara-badge {
         min-width: 80px;
         padding: 0.4rem 0.8rem;
       }
@@ -529,17 +579,29 @@
       <div class="table-header">
         <h2 class="table-title">Daftar Prestasi</h2>
         <div class="table-controls">
-          <button class="filter-btn active" data-filter="all">
-            <i class="fas fa-list"></i> Semua
-          </button>
-          <button class="filter-btn" data-filter="nasional">
-            <i class="fas fa-flag"></i> Nasional
-          </button>
-          <button class="filter-btn" data-filter="provinsi">
-            <i class="fas fa-landmark"></i> Provinsi
-          </button>
-          <button class="filter-btn" data-filter="internasional">
-            <i class="fas fa-globe"></i> Internasional
+          <div class="table-controls-group">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-input" placeholder="Cari nama peserta, penyelenggara...">
+            </div>
+            <button class="filter-btn active" data-filter="all">
+              <i class="fas fa-list"></i> Semua
+            </button>
+            <button class="filter-btn" data-filter="nasional">
+              <i class="fas fa-flag"></i> Nasional
+            </button>
+            <button class="filter-btn" data-filter="provinsi">
+              <i class="fas fa-landmark"></i> Provinsi
+            </button>
+            <button class="filter-btn" data-filter="internasional">
+              <i class="fas fa-globe"></i> Internasional
+            </button>
+            <button class="filter-btn" id="filter-terbaru">
+              <i class="fas fa-calendar-alt"></i> Terbaru
+            </button>
+          </div>
+          <button class="export-btn" id="export-excel">
+            <i class="fas fa-file-excel"></i> Export Excel
           </button>
         </div>
       </div>
@@ -571,6 +633,7 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script type="text/javascript">
     // Load Google Visualization API
     google.charts.load('current', {'packages':['corechart']});
@@ -578,7 +641,9 @@
 
     // Data untuk statistik (akan diupdate dari Google Sheets)
     let allAchievements = [];
+    let filteredAchievements = [];
     let currentFilter = 'all';
+    let sortByNewest = false;
 
     function drawTable() {
       // Google Sheets URL dan sheet yang digunakan
@@ -620,14 +685,38 @@
 
       // Loop melalui data untuk menyimpan semua prestasi
       for (var i = 0; i < data.getNumberOfRows(); i++) {
+        var tanggalValue = data.getValue(i, 5);
+        var tanggal;
+        
+        // Parse tanggal dari berbagai format
+        if (tanggalValue) {
+          if (typeof tanggalValue === 'object' && tanggalValue.getDate) {
+            tanggal = tanggalValue;
+          } else if (typeof tanggalValue === 'string') {
+            // Coba parse string date
+            const parsedDate = new Date(tanggalValue);
+            if (!isNaN(parsedDate.getTime())) {
+              tanggal = parsedDate;
+            } else {
+              tanggal = null;
+            }
+          } else {
+            tanggal = null;
+          }
+        } else {
+          tanggal = null;
+        }
+
         var achievement = {
           no: i + 1,
-          nama: data.getValue(i, 1) ? data.getValue(i, 1) : '',
-          tingkat: data.getValue(i, 2) ? data.getValue(i, 2) : '',
-          juara: data.getValue(i, 3) ? data.getValue(i, 3) : '',
-          sertifikat: data.getValue(i, 4) ? data.getValue(i, 4) : '',
-          tanggal: data.getValue(i, 5) ? data.getValue(i, 5) : '',
-          penyelenggara: data.getValue(i, 6) ? data.getValue(i, 6) : ''
+          nama: data.getValue(i, 1) ? data.getValue(i, 1).toString() : '',
+          tingkat: data.getValue(i, 2) ? data.getValue(i, 2).toString() : '',
+          juara: data.getValue(i, 3) ? data.getValue(i, 3).toString() : '',
+          sertifikat: data.getValue(i, 4) ? data.getValue(i, 4).toString() : '',
+          tanggal: tanggal,
+          tanggalString: tanggalValue ? tanggalValue.toString() : '',
+          penyelenggara: data.getValue(i, 6) ? data.getValue(i, 6).toString() : '',
+          timestamp: data.getValue(i, 0)
         };
 
         allAchievements.push(achievement);
@@ -644,11 +733,15 @@
       // Tampilkan statistik
       displayStats(stats);
       
-      // Tampilkan tabel dengan filter default
-      renderTable(allAchievements);
+      // Sort data berdasarkan tanggal (terbaru dahulu)
+      sortByDateDesc();
+      filteredAchievements = [...allAchievements];
       
-      // Setup filter buttons
-      setupFilters();
+      // Tampilkan tabel dengan filter default
+      renderTable(filteredAchievements);
+      
+      // Setup semua event listeners
+      setupEventListeners();
       
       // Tampilkan table & sembunyikan loader
       document.getElementById('loader').style.display = 'none';
@@ -676,10 +769,6 @@
               <div class="stat-value">${statValues[i]}</div>
             </div>
           </div>
-          <div class="stat-trend">
-            <i class="fas fa-arrow-up"></i>
-            <span>${Math.floor(Math.random() * 15) + 5}% dari tahun lalu</span>
-          </div>
         `;
         statsContainer.appendChild(statCard);
       }
@@ -695,7 +784,7 @@
               <div class="empty-state">
                 <i class="fas fa-search"></i>
                 <h3>Tidak ada data ditemukan</h3>
-                <p>Coba gunakan filter yang berbeda</p>
+                <p>Coba gunakan filter atau kata kunci pencarian yang berbeda</p>
               </div>
             </td>
           </tr>
@@ -715,20 +804,31 @@
         else if (tingkatLower.includes('nasional')) tingkatClass = 'nasional';
         else if (tingkatLower.includes('internasional')) tingkatClass = 'internasional';
 
-        // Tentukan kelas untuk badge juara
+        // Tentukan kelas untuk badge juara (TANPA LINGKARAN)
         var juaraClass = '';
-        if (achievement.juara.toString().includes('1') || achievement.juara.toString().toLowerCase().includes('pertama')) juaraClass = 'rank-1';
-        else if (achievement.juara.toString().includes('2') || achievement.juara.toString().toLowerCase().includes('kedua')) juaraClass = 'rank-2';
-        else if (achievement.juara.toString().includes('3') || achievement.juara.toString().toLowerCase().includes('ketiga')) juaraClass = 'rank-3';
+        var juaraText = achievement.juara || '';
+        var juaraLower = juaraText.toLowerCase();
+        
+        if (juaraText.includes('1') || juaraLower.includes('pertama') || juaraLower.includes('i')) {
+          juaraClass = 'juara-1';
+        } else if (juaraText.includes('2') || juaraLower.includes('kedua') || juaraLower.includes('ii')) {
+          juaraClass = 'juara-2';
+        } else if (juaraText.includes('3') || juaraLower.includes('ketiga') || juaraLower.includes('iii')) {
+          juaraClass = 'juara-3';
+        } else {
+          juaraClass = 'juara-lain';
+        }
 
         // Format tanggal jika ada
-        var formattedDate = achievement.tanggal;
-        if (achievement.tanggal && typeof achievement.tanggal === 'object' && achievement.tanggal.getDate) {
+        var formattedDate = '-';
+        if (achievement.tanggal && achievement.tanggal.getDate) {
           formattedDate = achievement.tanggal.toLocaleDateString('id-ID', {
             day: 'numeric',
             month: 'long',
             year: 'numeric'
           });
+        } else if (achievement.tanggalString) {
+          formattedDate = achievement.tanggalString;
         }
 
         // Potong teks penyelenggara jika terlalu panjang
@@ -745,7 +845,7 @@
           <td><strong>${achievement.no}</strong></td>
           <td><strong>${achievement.nama}</strong></td>
           <td><span class="level-badge ${tingkatClass}">${achievement.tingkat}</span></td>
-          <td><span class="rank-badge ${juaraClass}">${achievement.juara}</span></td>
+          <td><span class="juara-badge ${juaraClass}">${achievement.juara}</span></td>
           <td title="${achievement.penyelenggara || ''}">${penyelenggaraText}</td>
           <td>${achievement.sertifikat ? `<a href="${achievement.sertifikat}" target="_blank" class="certificate-link"><i class="fas fa-certificate"></i> Lihat</a>` : '<span style="color: var(--gray);">-</span>'}</td>
           <td>${formattedDate}</td>
@@ -754,12 +854,103 @@
       });
     }
 
-    function setupFilters() {
-      const filterButtons = document.querySelectorAll('.filter-btn');
+    function sortByDateDesc() {
+      allAchievements.sort((a, b) => {
+        // Jika kedua item memiliki tanggal yang valid
+        if (a.tanggal && b.tanggal) {
+          return b.tanggal.getTime() - a.tanggal.getTime();
+        }
+        // Jika hanya a yang punya tanggal
+        else if (a.tanggal && !b.tanggal) {
+          return -1;
+        }
+        // Jika hanya b yang punya tanggal
+        else if (!a.tanggal && b.tanggal) {
+          return 1;
+        }
+        // Jika keduanya tidak punya tanggal, urutkan berdasarkan timestamp atau index
+        else {
+          return b.no - a.no;
+        }
+      });
+      
+      // Update nomor urut setelah sorting
+      allAchievements.forEach((item, index) => {
+        item.no = index + 1;
+      });
+    }
+
+    function sortByDateAsc() {
+      allAchievements.sort((a, b) => {
+        // Jika kedua item memiliki tanggal yang valid
+        if (a.tanggal && b.tanggal) {
+          return a.tanggal.getTime() - b.tanggal.getTime();
+        }
+        // Jika hanya a yang punya tanggal
+        else if (a.tanggal && !b.tanggal) {
+          return 1;
+        }
+        // Jika hanya b yang punya tanggal
+        else if (!a.tanggal && b.tanggal) {
+          return -1;
+        }
+        // Jika keduanya tidak punya tanggal, urutkan berdasarkan timestamp atau index
+        else {
+          return a.no - b.no;
+        }
+      });
+      
+      // Update nomor urut setelah sorting
+      allAchievements.forEach((item, index) => {
+        item.no = index + 1;
+      });
+    }
+
+    function filterAchievements() {
+      let filtered = [...allAchievements];
+      
+      // Terapkan filter berdasarkan tingkat
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(achievement => {
+          const tingkat = achievement.tingkat.toLowerCase();
+          return tingkat.includes(currentFilter);
+        });
+      }
+      
+      // Terapkan pencarian jika ada
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      if (searchTerm) {
+        filtered = filtered.filter(achievement => {
+          return (
+            achievement.nama.toLowerCase().includes(searchTerm) ||
+            achievement.penyelenggara.toLowerCase().includes(searchTerm) ||
+            achievement.tingkat.toLowerCase().includes(searchTerm) ||
+            achievement.juara.toLowerCase().includes(searchTerm)
+          );
+        });
+      }
+      
+      // Terapkan filter tanggal terbaru jika aktif
+      if (sortByNewest) {
+        filtered.sort((a, b) => {
+          if (a.tanggal && b.tanggal) {
+            return b.tanggal.getTime() - a.tanggal.getTime();
+          }
+          return 0;
+        });
+      }
+      
+      filteredAchievements = filtered;
+      renderTable(filteredAchievements);
+    }
+
+    function setupEventListeners() {
+      // Setup filter buttons
+      const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
       
       filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-          // Hapus class active dari semua button
+          // Hapus class active dari semua button filter
           filterButtons.forEach(btn => btn.classList.remove('active'));
           
           // Tambah class active ke button yang diklik
@@ -768,21 +959,71 @@
           // Update filter aktif
           currentFilter = this.getAttribute('data-filter');
           
-          // Filter data berdasarkan pilihan
-          let filteredData;
-          if (currentFilter === 'all') {
-            filteredData = allAchievements;
-          } else {
-            filteredData = allAchievements.filter(achievement => {
-              const tingkat = achievement.tingkat.toLowerCase();
-              return tingkat.includes(currentFilter);
-            });
-          }
-          
-          // Render ulang tabel dengan data yang sudah difilter
-          renderTable(filteredData);
+          // Filter data
+          filterAchievements();
         });
       });
+      
+      // Setup filter tanggal terbaru
+      document.getElementById('filter-terbaru').addEventListener('click', function() {
+        sortByNewest = !sortByNewest;
+        
+        if (sortByNewest) {
+          this.classList.add('active');
+          this.innerHTML = '<i class="fas fa-calendar-alt"></i> Terbaru ✓';
+        } else {
+          this.classList.remove('active');
+          this.innerHTML = '<i class="fas fa-calendar-alt"></i> Terbaru';
+        }
+        
+        filterAchievements();
+      });
+      
+      // Setup search input
+      document.getElementById('search-input').addEventListener('input', function() {
+        filterAchievements();
+      });
+      
+      // Setup export to Excel button
+      document.getElementById('export-excel').addEventListener('click', exportToExcel);
+    }
+
+    function exportToExcel() {
+      // Siapkan data untuk export
+      const exportData = filteredAchievements.map(achievement => {
+        // Format tanggal untuk export
+        let formattedDate = '-';
+        if (achievement.tanggal && achievement.tanggal.getDate) {
+          formattedDate = achievement.tanggal.toLocaleDateString('id-ID');
+        } else if (achievement.tanggalString) {
+          formattedDate = achievement.tanggalString;
+        }
+        
+        return {
+          'No': achievement.no,
+          'Nama Peserta': achievement.nama,
+          'Tingkat Juara': achievement.tingkat,
+          'Juara': achievement.juara,
+          'Penyelenggara': achievement.penyelenggara,
+          'Sertifikat': achievement.sertifikat || '-',
+          'Tanggal Lomba': formattedDate
+        };
+      });
+      
+      // Buat worksheet
+      const ws = XLSX.utils.json_to_sheet(exportData);
+      
+      // Buat workbook
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Prestasi");
+      
+      // Generate nama file dengan tanggal
+      const today = new Date();
+      const dateString = today.toISOString().split('T')[0];
+      const fileName = `Prestasi_Sosial_Humaniora_${dateString}.xlsx`;
+      
+      // Export ke file Excel
+      XLSX.writeFile(wb, fileName);
     }
   </script>
 </body>
